@@ -241,26 +241,26 @@
 .banner-imagens::before {
     content: "";
     position: absolute;
-    inset: 0;
-    margin: auto;
-    width: 470px;
+    left: calc(50% + 10px);
+    top: calc(50% - 16px);
+    width: 475px;
     height: 420px;
-    max-width: 100%;
-    max-height: 100%;
+    max-width: 96%;
+    max-height: 96%;
     border: 2px dashed rgba(139, 94, 60, 0.34);
     border-radius: 46% 36% 34% 42% / 36% 40% 42% 44%;
     z-index: 0;
     pointer-events: none;
     transform-origin: center center;
-    animation: girarCostura 25s linear infinite;
+    animation: girarCosturaCentrada 25s linear infinite;
 }
 
-@keyframes girarCostura {
+@keyframes girarCosturaCentrada {
     0% {
-        transform: rotate(0deg);
+        transform: translate(-50%, -50%) rotate(0deg);
     }
     100% {
-        transform: rotate(360deg);
+        transform: translate(-50%, -50%) rotate(360deg);
     }
 }
 
@@ -369,6 +369,8 @@
     }
 
     .banner-imagens::before {
+        left: calc(50% + 8px);
+        top: calc(50% - 14px);
         width: 415px;
         height: 370px;
     }
@@ -431,8 +433,10 @@
     }
 
     .banner-imagens::before {
+        left: calc(50% + 8px);
+        top: calc(50% - 14px);
         width: 370px;
-        height: 340px;
+        height: 335px;
     }
 
     .bolha-principal {
@@ -515,8 +519,10 @@
     }
 
     .banner-imagens::before {
+        left: calc(50% + 6px);
+        top: calc(50% - 12px);
         width: 268px;
-        height: 250px;
+        height: 245px;
     }
 
     .bolha-principal {

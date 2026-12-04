@@ -3,6 +3,7 @@
 @import url("components/sobre.css");
 @import url("components/produtos.css");
 @import url("components/conexao.css");
+
 /* =========================================================
    Ateliê Geane Cliz — style.css
    Paleta: fundo #F8F1EB | bege #D9BBA9 | terracota #C36A08
@@ -118,7 +119,7 @@ h2 {
 }
 
 /* =========================================
-   HEADER
+   HEADER E MENU LATERAL (DRAWER)
    ========================================= */
 .site-header {
     padding: 20px 0;
@@ -151,7 +152,12 @@ h2 {
     font-size: 16px;
 }
 
-.nav-menu a {
+.nav-links {
+    display: flex;
+    gap: 40px;
+}
+
+.nav-menu .nav-links a {
     color: var(--cafe);
     font-family: var(--fonte-principal), "Poppins", sans-serif;
     font-weight: 400;
@@ -161,7 +167,7 @@ h2 {
     transition: color 0.3s ease;
 }
 
-.nav-menu a::after {
+.nav-menu .nav-links a::after {
     content: "";
     position: absolute;
     bottom: 1px;
@@ -172,18 +178,35 @@ h2 {
     transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.nav-menu a:hover,
-.nav-menu a.ativo {
+.nav-menu .nav-links a:hover,
+.nav-menu .nav-links a.ativo {
     color: var(--terracota);
 }
 
-.nav-menu a.ativo {
+.nav-menu .nav-links a.ativo {
     font-weight: 500;
 }
 
-.nav-menu a:hover::after,
-.nav-menu a.ativo::after {
+.nav-menu .nav-links a:hover::after,
+.nav-menu .nav-links a.ativo::after {
     width: 100%;
+}
+
+.nav-link-esq {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.nav-link-icone {
+    font-size: 18px;
+    line-height: 1;
+}
+
+.nav-link-seta,
+.nav-drawer-topo,
+.nav-onda-svg {
+    display: none;
 }
 
 /* Botão Menu Mobile */
@@ -191,32 +214,195 @@ h2 {
     display: none;
     background: none;
     border: none;
-    font-size: 26px;
+    font-size: 28px;
+    line-height: 1;
+    padding: 6px;
     cursor: pointer;
     color: var(--cafe);
+    position: relative;
+    z-index: 1002;
 }
 
-/* ---------- Responsivo para Telemóveis ---------- */
+.btn-menu-icon {
+    display: inline-block;
+    line-height: 1;
+}
+
+/* Fundo escuro suave fora do menu lateral */
+.nav-backdrop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    /* background: rgba(62, 20, 2, 0.25); */
+    z-index: 1000;
+}
+
+.nav-backdrop.open {
+    display: block;
+}
+
 @media (max-width: 768px) {
     .btn-menu {
-        display: block;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    body.menu-aberto .btn-menu {
+        display: none;
     }
 
     .nav-menu {
-        display: none;
-        position: absolute;
-        top: 100%;
-        right: 20px;
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: min(300px, 84vw);
+        height: 100dvh;
         flex-direction: column;
-        background: #fff;
-        padding: 20px;
-        border-radius: 12px;
-        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-        gap: 15px;
+        justify-content: flex-start;
+        background-color: var(--fundo);
+        background-image: none;
+        filter: none;
+        backdrop-filter: none;
+        opacity: 1;
+        padding: 20px 20px 135px;
+        border-left: 1.5px dashed rgba(195, 106, 8, 0.38);
+        box-shadow: -10px 0 28px rgba(62, 20, 2, 0.14);
+        z-index: 1001;
+        transform: translateX(100%);
+        transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+        overflow-y: auto;
     }
 
     .nav-menu.open {
+        transform: translateX(0);
+    }
+
+    /* Topo com logo à esquerda e X à direita */
+    .nav-drawer-topo {
         display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding-bottom: 16px;
+        margin-bottom: 18px;
+        border-bottom: 1.5px dashed rgba(195, 106, 8, 0.28);
+    }
+
+    .nav-drawer-logo img {
+        height: 44px;
+        width: auto;
+        max-width: 175px;
+        object-fit: contain;
+    }
+
+    .nav-drawer-fechar {
+        background: transparent;
+        border: none;
+        color: var(--cafe);
+        font-size: 24px;
+        line-height: 1;
+        padding: 6px;
+        cursor: pointer;
+        transition: color 0.2s ease;
+    }
+
+    .nav-drawer-fechar:hover {
+        color: var(--terracota);
+    }
+
+    .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .nav-menu .nav-links a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 12px 14px;
+        border-radius: 10px;
+        border-left: 3.5px solid transparent;
+        border-bottom: none;
+        font-family: var(--fonte-principal), "Poppins", sans-serif;
+        font-size: 15.5px;
+        font-weight: 400;
+        color: var(--cafe);
+        transition:
+            background-color 0.25s ease,
+            border-color 0.25s ease,
+            color 0.25s ease;
+    }
+
+    /* Remove o sublinhado antigo do desktop dentro do drawer */
+    .nav-menu .nav-links a::after {
+        display: none;
+    }
+
+    /* Tracejado apenas por baixo do texto da ligação */
+    .nav-link-esq span {
+        display: inline-block;
+        padding-bottom: 2px;
+        border-bottom: 1.5px dashed transparent;
+        transition: border-color 0.25s ease;
+    }
+
+    .nav-link-seta {
+        display: inline-block;
+        font-size: 16px;
+        color: var(--medio);
+        transition: transform 0.25s ease, color 0.25s ease;
+    }
+
+    .nav-menu .nav-links a:hover {
+        background-color: rgba(217, 187, 169, 0.22);
+        color: var(--terracota);
+    }
+
+    .nav-menu .nav-links a:hover .nav-link-esq span {
+        border-bottom-color: rgba(195, 106, 8, 0.45);
+    }
+
+    .nav-menu .nav-links a:hover .nav-link-seta {
+        transform: translateX(3px);
+        color: var(--terracota);
+    }
+
+    /* Item selecionado: paredinha marrom na frente + terracota + tracejado só abaixo do texto */
+    .nav-menu .nav-links a.ativo {
+        background-color: rgba(217, 187, 169, 0.34);
+        border-left-color: var(--cafe);
+        color: var(--terracota);
+        font-weight: 500;
+    }
+
+    .nav-menu .nav-links a.ativo .nav-link-esq span {
+        border-bottom-color: var(--terracota);
+    }
+
+    .nav-menu .nav-links a.ativo .nav-link-seta {
+        color: var(--terracota);
+    }
+
+    /* Onda SVG na base do drawer */
+    .nav-onda-svg {
+        display: block;
+        position: fixed;
+        bottom: 0;
+        right: 0;
+        width: min(300px, 84vw);
+        height: 112px;
+        pointer-events: none;
+        z-index: -1;
+    }
+
+    .nav-onda-svg svg {
+        width: 100%;
+        height: 100%;
+        display: block;
     }
 }
 
@@ -382,40 +568,7 @@ h2 {
     color: rgba(217, 187, 169, 0.85);
 }
 
-/* ---------- Redução de movimento ---------- */
-@media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
-    .reveal {
-        opacity: 1;
-        transform: none;
-        transition: none;
-    }
-
-    .nav-menu a,
-    .nav-menu a::after,
-    .footer li a,
-    .footer li a::after,
-    .socials a {
-        transition: none;
-    }
-
-    .nav-menu a:hover::after,
-    .nav-menu a.ativo::after,
-    .footer li a:hover::after,
-    .footer li a.ativo::after {
-        width: 100%;
-    }
-
-    .footer li a:hover,
-    .socials a:hover {
-        transform: none;
-    }
-}
-
-/* ---------- Responsivo ---------- */
+/* ---------- Responsivo Geral ---------- */
 @media (max-width: 960px) {
     .footer-grid {
         grid-template-columns: 1fr 1fr;
@@ -430,24 +583,6 @@ h2 {
 }
 
 @media (max-width: 760px) {
-    .menu-toggle {
-        display: block;
-    }
-    .menu {
-        position: absolute;
-        top: 90px;
-        right: 5%;
-        flex-direction: column;
-        gap: 14px;
-        background: var(--fundo);
-        padding: 20px 28px;
-        border-radius: 14px;
-        box-shadow: 0 10px 30px rgba(62, 20, 2, 0.15);
-        display: none;
-    }
-    .menu.open {
-        display: flex;
-    }
     .hero-grid,
     .sobre-grid {
         grid-template-columns: 1fr;
@@ -513,6 +648,10 @@ h2 {
     display: block;
 }
 
+body.menu-aberto .whatsapp-flutuante {
+    display: none;
+}
+
 @media (max-width: 600px) {
     .whatsapp-flutuante {
         right: 18px;
@@ -527,13 +666,38 @@ h2 {
     }
 }
 
+/* ---------- Redução de movimento ---------- */
 @media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+
+    .nav-menu,
+    .nav-backdrop,
+    .nav-menu .nav-links a,
+    .nav-link-esq span,
+    .nav-link-seta,
+    .footer li a,
+    .footer li a::after,
+    .socials a,
     .whatsapp-flutuante {
         transition: none;
     }
 
+    .footer li a:hover::after,
+    .footer li a.ativo::after {
+        width: 100%;
+    }
+
+    .footer li a:hover,
+    .socials a:hover,
     .whatsapp-flutuante:hover {
         transform: none;
-        box-shadow: 0 10px 24px rgba(62, 20, 2, 0.18);
     }
 }
