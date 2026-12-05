@@ -1,13 +1,10 @@
 <!-- 1. Carrega o script da biblioteca AOS via CDN -->
 <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
 
-<!-- 2. O seu script principal que já estava lá -->
-<script src="{{ asset('site/js/main.js') }}"></script>
-
-<!-- 3. Inicializa o AOS e controla o menu lateral -->
+<!-- 2. Inicializa o AOS e controla o menu lateral -->
 <script>
     document.addEventListener("DOMContentLoaded", function() {
-        if (typeof AOS !== 'undefined') {
+        if (typeof AOS !== "undefined") {
             AOS.init({
                 duration: 800,
                 once: true,
@@ -16,8 +13,8 @@
         }
 
         const btnMenu = document.querySelector(".btn-menu");
-        const navMenu = document.querySelector(".nav-menu");
-        const btnFecharInterno = document.querySelector(".nav-drawer-fechar");
+        const navMenu = document.querySelector(".nav-menu, #nav-menu");
+        const btnFechar = document.querySelector(".nav-drawer-fechar");
 
         if (!btnMenu || !navMenu) return;
 
@@ -31,9 +28,13 @@
             document.body.appendChild(backdrop);
         }
 
+        // Garante que o backdrop nunca bloqueia cliques/toques sobre o menu
+        backdrop.style.pointerEvents = "none";
+
         function abrirMenu() {
             navMenu.classList.add("open");
             backdrop.classList.add("open");
+            backdrop.style.pointerEvents = "none";
             document.body.classList.add("menu-aberto");
             btnMenu.setAttribute("aria-expanded", "true");
             btnMenu.setAttribute("aria-label", "Fechar menu");
@@ -44,6 +45,7 @@
         function fecharMenu() {
             navMenu.classList.remove("open");
             backdrop.classList.remove("open");
+            backdrop.style.pointerEvents = "none";
             document.body.classList.remove("menu-aberto");
             btnMenu.setAttribute("aria-expanded", "false");
             btnMenu.setAttribute("aria-label", "Abrir menu");
@@ -53,9 +55,9 @@
 
         btnMenu.setAttribute("aria-expanded", "false");
 
-        btnMenu.addEventListener("click", function(event) {
-            event.preventDefault();
-            event.stopPropagation();
+        btnMenu.addEventListener("click", function(e) {
+            e.preventDefault();
+            e.stopPropagation();
             if (navMenu.classList.contains("open")) {
                 fecharMenu();
             } else {
@@ -63,39 +65,45 @@
             }
         });
 
-        if (btnFecharInterno) {
-            btnFecharInterno.addEventListener("click", function(event) {
-                event.preventDefault();
-                event.stopPropagation();
+        if (btnFechar) {
+            btnFechar.addEventListener("click", function(e) {
+                e.preventDefault();
+                e.stopPropagation();
                 fecharMenu();
             });
         }
 
-        // Impede que outros listeners fechem ao clicar dentro do menu
-        function bloquearFechamentoInterno(event) {
-            if (!navMenu.classList.contains("open")) return;
-            const clicouEmLink = event.target.closest("#nav-menu a");
-            if (clicouEmLink) return;
-            event.stopImmediatePropagation();
-        }
+        // Navega ao clicar em qualquer link dentro do menu
+        navMenu.addEventListener("click", function(e) {
+            const link = e.target.closest("a");
+            if (!link) return;
 
-        navMenu.addEventListener("pointerdown", bloquearFechamentoInterno, true);
-        navMenu.addEventListener("click", function(event) {
-            const clicouEmLink = event.target.closest("#nav-menu a");
-            if (clicouEmLink) {
+            const href = link.getAttribute("href");
+            const target = link.getAttribute("target");
+
+            if (!href || href === "#") {
+                e.preventDefault();
+                return;
+            }
+
+            if (target === "_blank") {
                 fecharMenu();
                 return;
             }
-            event.stopImmediatePropagation();
-        }, true);
 
-        backdrop.addEventListener("click", function(event) {
-            event.stopPropagation();
+            e.preventDefault();
+            window.location.assign(href);
+        });
+
+        // Fecha o menu se clicar fora do menu e fora do botão de abrir
+        document.addEventListener("click", function(e) {
+            if (!navMenu.classList.contains("open")) return;
+            if (navMenu.contains(e.target) || btnMenu.contains(e.target)) return;
             fecharMenu();
         });
 
-        document.addEventListener("keydown", function(event) {
-            if (event.key === "Escape" && navMenu.classList.contains("open")) {
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape" && navMenu.classList.contains("open")) {
                 fecharMenu();
             }
         });

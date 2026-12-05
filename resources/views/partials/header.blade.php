@@ -38,21 +38,21 @@
                     <i class="ti ti-chevron-right nav-link-seta" aria-hidden="true"></i>
                 </a>
 
-                <a href="{{ route('site.sobre') }}" class="{{ request()->routeIs('site.sobre') ? 'ativo' : '' }}">
+                <a href="{{ route('site.sobre') }}" class="{{ request()->routeIs('site.sobre*') ? 'ativo' : '' }}">
                     <span class="nav-link-esq">
                         <span>Sobre</span>
                     </span>
                     <i class="ti ti-chevron-right nav-link-seta" aria-hidden="true"></i>
                 </a>
 
-                <a href="{{ route('site.produtos') }}" class="{{ request()->routeIs('site.produtos') ? 'ativo' : '' }}">
+                <a href="{{ route('site.produtos') }}" class="{{ request()->routeIs('site.produtos*') ? 'ativo' : '' }}">
                     <span class="nav-link-esq">
                         <span>Produtos</span>
                     </span>
                     <i class="ti ti-chevron-right nav-link-seta" aria-hidden="true"></i>
                 </a>
 
-                <a href="https://wa.me/5511973967073?text={{ urlencode('Olá! Vim pelo site e gostaria de saber mais sobre as peças.') }}" target="_blank" rel="noopener">
+                <a href="https://wa.me/5511973967073?text={{ urlencode('Olá! Vim pelo site e gostaria de saber mais sobre as peças.') }}" target="_blank" rel="noopener noreferrer">
                     <span class="nav-link-esq">
                         <span>Contato</span>
                     </span>
